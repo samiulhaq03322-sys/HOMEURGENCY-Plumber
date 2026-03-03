@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMEURGENCY Plumber | Fast & Reliable Services</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0d2c54;
+            --accent-orange: #f58220;
+            --light-bg: #f8f9fa;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--primary-blue) !important;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        .navbar-brand span {
+            color: var(--accent-orange);
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-orange) !important;
+        }
+
+        /* General UI Elements */
+        .btn-orange {
+            background-color: var(--accent-orange);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-orange:hover {
+            background-color: #d66d10;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(245, 130, 32, 0.4);
+            color: white;
+        }
+
+        /* Page Content Wrapper */
+        #page-content {
+            min-height: 80vh;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Section Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Styling */
+       .hero-section {
+    height: 80vh;
+    position: relative;
+    overflow: hidden;
+}
+
+        /* Card Styling */
+        .service-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Counter Section */
+        .counter-box {
+            background: var(--primary-blue);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .counter-box h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+        }
+
+        /* Gallery Styling */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            transition: var(--transition);
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 44, 84, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            color: white;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Pricing Styling */
+        .pricing-card {
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 40px;
+            transition: var(--transition);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .pricing-card.popular {
+            border-color: var(--accent-orange);
+            transform: scale(1.05);
+            position: relative;
+        }
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Section */
+        .contact-info-box {
+            background: var(--primary-blue);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            height: 100%;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #081b33;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        .footer-link {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        .footer-link:hover {
+            color: var(--accent-orange);
+            padding-left: 5px;
+        }
+
+        /* Page Loading Indicator */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        /* Carousel Customization */
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 2.5rem; }
+            .pricing-card.popular { transform: none; margin-top: 30px; margin-bottom: 30px;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="spinner-border text-light" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home" onclick="navigate('home')">
+                <i class="fas fa-wrench me-2"></i>HOME<span>URGENCY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home" onclick="navigate('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" onclick="navigate('about')">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services" onclick="navigate('services')">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery" onclick="navigate('gallery')">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing" onclick="navigate('pricing')">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" onclick="navigate('contact')">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-orange" href="tel:+448000935020">
+                            <i class="fas fa-phone-alt me-2"></i>+44 800 093 5020
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Router Wrapper -->
+    <div id="page-content">
+        <!-- Content injected here via JavaScript -->
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/448000935020" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4 class="mb-4">HOME<span>URGENCY</span></h4>
+                    <p class="text-secondary">Providing professional plumbing solutions 24/7. We pride ourselves on speed, reliability, and master craftsmanship.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <a href="#home" onclick="navigate('home')" class="footer-link">Home</a>
+                    <a href="#about" onclick="navigate('about')" class="footer-link">About Us</a>
+                    <a href="#services" onclick="navigate('services')" class="footer-link">Services</a>
+                    <a href="#gallery" onclick="navigate('gallery')" class="footer-link">Gallery</a>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="mb-4">Services</h5>
+                    <a href="#" class="footer-link">Emergency Repair</a>
+                    <a href="#" class="footer-link">Drain Cleaning</a>
+                    <a href="#" class="footer-link">Pipe Installation</a>
+                    <a href="#" class="footer-link">Water Heater</a>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="mb-4">Contact Info</h5>
+                    <p class="text-secondary"><i class="fas fa-map-marker-alt me-2 text-orange"></i> 123 Plumber Lane, Water City</p>
+                    <p class="text-secondary">
+                        <a href="tel:+448000935020" class="text-decoration-none text-secondary">
+                            <i class="fas fa-phone-alt me-2 text-orange"></i> +44 800 093 5020
+                        </a>
+                    </p>
+                    <p class="text-secondary"><i class="fas fa-envelope me-2 text-orange"></i> emergency@homeurgency.com</p>
+                    <p class="text-secondary"><i class="fas fa-clock me-2 text-orange"></i> Open 24/7 for Emergencies</p>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-secondary small py-2">
+                © 2024 HOMEURGENCY Plumber. All rights reserved. Professional Plumbing Services.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Templates -->
+    <script type="text/template" id="tpl-home">
+        <section class="hero-section p-0">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="images/slide1.jpg" 
+                     class="d-block w-100" style="height:80vh; object-fit:cover;">
+                <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+                    <h1 class="display-3 fw-bold">Fast & Reliable Plumbing</h1>
+                    <p class="lead">Available 24/7 for Emergency Repairs</p>
+                    <a href="tel:+448000935020" class="btn btn-orange btn-lg mt-3">
+                        Book Emergency Service
+                    </a>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="images/slide2.jpg"
+                     class="d-block w-100" style="height:80vh; object-fit:cover;">
+                <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+                    <h1>Drain Cleaning Experts</h1>
+                </div>
+            </div>
+
+          
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+</section>
+
+        <!-- Carousel -->
+        <section class="py-5 bg-white">
+            <div class="container">
+                <div id="homeCarousel" class="carousel slide shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=1200" class="d-block w-100" alt="Repair 1">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                <h5>Expert Kitchen Repair</h5>
+                                <p>Fixing leaks and blockages in no time.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&q=80&w=1200" class="d-block w-100" alt="Repair 2">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                <h5>Modern Bathroom Fitting</h5>
+                                <p>Upgrade your lifestyle with our installation services.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=1200" class="d-block w-100" alt="Repair 3">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&q=80&w=1200" class="d-block w-100" alt="Repair 4">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&q=80&w=1200" class="d-block w-100" alt="Repair 5">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview -->
+        <section class="py-5 bg-light">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-2">Our Core Services</h2>
+                <div class="accent-line mx-auto mb-5" style="width: 80px; height: 4px; background: var(--accent-orange);"></div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="service-card p-5 bg-white h-100">
+                            <i class="fas fa-tint"></i>
+                            <h4>Leak Repair</h4>
+                            <p class="text-secondary">Stop wasting water and money. Our detection experts find and fix leaks instantly.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-card p-5 bg-white h-100">
+                            <i class="fas fa-broom"></i>
+                            <h4>Drain Cleaning</h4>
+                            <p class="text-secondary">Advanced hydro-jetting and cleaning to keep your pipes flowing smoothly.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-card p-5 bg-white h-100">
+                            <i class="fas fa-fire-alt"></i>
+                            <h4>Water Heaters</h4>
+                            <p class="text-secondary">Installation and repair of all major gas and electric water heater brands.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Counters -->
+        <section class="py-5 bg-white fade-in-section">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="counter-box">
+                            <h2 class="counter" data-target="15">0</h2>
+                            <p>Years Experience</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="counter-box">
+                            <h2 class="counter" data-target="5000">0</h2>
+                            <p>Happy Clients</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="counter-box">
+                            <h2 class="counter" data-target="120">0</h2>
+                            <p>Expert Plumbers</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="counter-box">
+                            <h2 class="counter" data-target="24">0</h2>
+                            <p>Hours Support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </script>
+
+    <script type="text/template" id="tpl-about">
+        <section class="py-5 bg-primary text-white text-center">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold">About HOMEURGENCY</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="#home" onclick="navigate('home')" class="text-white">Home</a></li>
+                        <li class="breadcrumb-item active text-orange" aria-current="page">About</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded-4 shadow" alt="Plumber Team">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold text-primary mb-4">Dedicated to Your Comfort</h2>
+                        <p class="lead">We began with a simple mission: to provide the most reliable plumbing service in the region.</p>
+                        <p class="text-secondary mb-4">For over 15 years, HOMEURGENCY has been the go-to name for residential and commercial plumbing. We combine traditional techniques with modern technology to ensure your pipes, drains, and heaters work perfectly.</p>
+                        
+                        <h5 class="fw-bold mt-4">Our Skills</h5>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Emergency Repair</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-orange" role="progressbar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Installation Expertise</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-orange" role="progressbar" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </script>
+
+    <script type="text/template" id="tpl-services">
+        <section class="py-5 bg-primary text-white text-center">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold">Our Services</h1>
+                <p>Professional Solutions for Every Plumbing Need</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card service-card h-100 p-3">
+                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=400" class="card-img-top rounded mb-3" alt="S1">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Leak Repair</h5>
+                                <p class="card-text text-secondary">Expert detection and immediate repair of residential water leaks.</p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#serviceModal">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card service-card h-100 p-3">
+                            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=400" class="card-img-top rounded mb-3" alt="S2">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Drain Cleaning</h5>
+                                <p class="card-text text-secondary">Complete blockage removal using professional machinery.</p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#serviceModal">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card service-card h-100 p-3">
+                            <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&q=80&w=400" class="card-img-top rounded mb-3" alt="S3">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Pipe Installation</h5>
+                                <p class="card-text text-secondary">New piping solutions for kitchen and bathroom renovations.</p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#serviceModal">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card service-card h-100 p-3">
+                            <img src="https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&q=80&w=400" class="card-img-top rounded mb-3" alt="S4">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Bathroom Fitting</h5>
+                                <p class="card-text text-secondary">Installation of luxury taps, showers, and toilets.</p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#serviceModal">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card service-card h-100 p-3">
+                            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=400" class="card-img-top rounded mb-3" alt="S5">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Emergency Plumbing</h5>
+                                <p class="card-text text-secondary">24/7 Rapid response for bursts and major floods.</p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#serviceModal">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card service-card h-100 p-3">
+                            <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&q=80&w=400" class="card-img-top rounded mb-3" alt="S6">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Water Heaters</h5>
+                                <p class="card-text text-secondary">Repair and servicing for all heating systems.</p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#serviceModal">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Modal -->
+        <div class="modal fade" id="serviceModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">Service Details</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Our professional plumbing service includes a comprehensive inspection, a detailed quote, and a 12-month guarantee on all labor and parts. We use the latest industry-standard tools to ensure long-lasting results for your home.</p>
+                        <p>For immediate assistance, call us at <a href="tel:+448000935020">+44 800 093 5020</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </script>
+
+    <script type="text/template" id="tpl-gallery">
+        <section class="py-5 bg-primary text-white text-center">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold">Project Gallery</h1>
+                <p>Seeing is Believing - Our Recent Work</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row" id="gallery-grid">
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1581244276891-99ad1907796a?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1605333396915-47ed6b68a00e?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1613214141124-f1df83b33162?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1521207418485-99c705420785?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1505798577917-a65157d3320a?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                    <div class="col-md-3 col-6"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1595113316349-9fa4046a769c?auto=format&fit=crop&q=80&w=500"><div class="gallery-overlay"><i class="fas fa-search"></i></div></div></div>
+                </div>
+            </div>
+        </section>
+    </script>
+
+    <script type="text/template" id="tpl-pricing">
+        <section class="py-5 bg-primary text-white text-center">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold">Simple Pricing</h1>
+                <p>Transparent Costs, No Hidden Fees</p>
+            </div>
+        </section>
+
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-4">
+                        <div class="pricing-card text-center">
+                            <h3>Basic</h3>
+                            <div class="display-4 fw-bold my-3 text-primary">$49<span class="fs-6">/visit</span></div>
+                            <ul class="list-unstyled mb-4 text-start">
+                                <li><i class="fas fa-check text-success me-2"></i> Visual Inspection</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Minor Adjustment</li>
+                                <li><i class="fas fa-check text-success me-2"></i> 15 Min Labor</li>
+                                <li class="text-muted"><i class="fas fa-times me-2"></i> Emergency Response</li>
+                                <li class="text-muted"><i class="fas fa-times me-2"></i> Material Discount</li>
+                            </ul>
+                            <a href="tel:+448000935020" class="btn btn-outline-primary w-100">Call Now</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="pricing-card text-center popular">
+                            <div class="popular-badge">Most Popular</div>
+                            <h3>Standard</h3>
+                            <div class="display-4 fw-bold my-3 text-primary">$129<span class="fs-6">/visit</span></div>
+                            <ul class="list-unstyled mb-4 text-start">
+                                <li><i class="fas fa-check text-success me-2"></i> Full System Audit</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Leak Check</li>
+                                <li><i class="fas fa-check text-success me-2"></i> 1 Hour Labor</li>
+                                <li><i class="fas fa-check text-success me-2"></i> 24h Response</li>
+                                <li class="text-muted"><i class="fas fa-times me-2"></i> Parts Included</li>
+                            </ul>
+                            <a href="tel:+448000935020" class="btn btn-orange w-100">Book Now</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="pricing-card text-center">
+                            <h3>Premium</h3>
+                            <div class="display-4 fw-bold my-3 text-primary">$299<span class="fs-6">/visit</span></div>
+                            <ul class="list-unstyled mb-4 text-start">
+                                <li><i class="fas fa-check text-success me-2"></i> Priority Response</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Camera Drain Audit</li>
+                                <li><i class="fas fa-check text-success me-2"></i> 3 Hours Labor</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Parts Included</li>
+                                <li><i class="fas fa-check text-success me-2"></i> 2yr Guarantee</li>
+                            </ul>
+                            <a href="tel:+448000935020" class="btn btn-outline-primary w-100">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </script>
+
+    <script type="text/template" id="tpl-contact">
+        <section class="py-5 bg-primary text-white text-center">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold">Get In Touch</h1>
+                <p>We're ready to fix your plumbing issues</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <div class="contact-info-box">
+                            <h3 class="mb-4">Contact Information</h3>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-phone-alt fs-4 me-3 text-orange"></i>
+                                <div>
+                                    <h5>Phone</h5>
+                                    <p><a href="tel:+448000935020" class="text-white text-decoration-none">+44 800 093 5020</a></p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-envelope fs-4 me-3 text-orange"></i>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p>info@homeurgency.com</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-map-marker-alt fs-4 me-3 text-orange"></i>
+                                <div>
+                                    <h5>Office</h5>
+                                    <p>123 Plumber Lane, Water City, WC 90210</p>
+                                </div>
+                            </div>
+                            <hr class="bg-light">
+                            <h5 class="mt-4">Working Hours</h5>
+                            <p>Mon - Fri: 8:00 AM - 6:00 PM</p>
+                            <p>Weekend: 10:00 AM - 4:00 PM</p>
+                            <p class="text-orange fw-bold">Emergency Support: 24/7</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="p-4 bg-white border rounded shadow-sm">
+                            <h3 class="mb-4">Send a Message</h3>
+                            <form id="contactForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" placeholder="Your Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" class="form-control" placeholder="Email Address" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <input type="text" class="form-control" placeholder="Subject">
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-orange btn-lg w-100">Send Message</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </script>
+
+    <!-- JS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function navigate(page) {
+            const content = document.getElementById('page-content');
+            const template = document.getElementById(`tpl-${page}`);
+            
+            content.style.opacity = 0;
+            
+            setTimeout(() => {
+                content.innerHTML = template.innerHTML;
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${page}`) link.classList.add('active');
+                });
+
+                content.style.opacity = 1;
+                window.scrollTo(0, 0);
+
+                if (page === 'home') initHomeAnimations();
+                initScrollObserver();
+            }, 300);
+        }
+
+        function initHomeAnimations() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const speed = 200;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        function initScrollObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = 0;
+            setTimeout(() => loader.style.display = 'none', 500);
+
+            const hash = window.location.hash.replace('#', '') || 'home';
+            navigate(hash);
+        });
+
+        document.addEventListener('submit', (e) => {
+            if (e.target.id === 'contactForm') {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Sending...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    e.target.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-check-circle text-success display-1 mb-3"></i>
+                            <h3>Thank You!</h3>
+                            <p>Your message has been sent. We'll contact you shortly.</p>
+                        </div>
+                    `;
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>
